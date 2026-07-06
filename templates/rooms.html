@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rooms</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/static/image/favicon.ico">
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/style.css?v=4">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
   <style>
     body {
@@ -14,27 +14,7 @@
     }
 
     .groups li {
-      background-image: url(/static/image/bgfact2.jpg) !important;
-    }
-
-    .button2 {
-      position: absolute;
-      bottom: 20px;
-      left: 25px;
-      background: palevioletred;
-      color: #fff;
-      line-height: 2.2;
-      padding: 0 20px;
-      border-radius: 50px;
-      text-decoration: none;
-      box-shadow: 0 1px 6px 0 #0004;
-      transition: all 0.3s;
-    }
-
-    .button2:hover {
-      box-shadow: 0 3px 8px 0 #0005;
-      background: gray;
-      left: 15px;
+      background-image: url(/static/image/bgfact1.jpg) !important;
     }
   </style>
 </head>
@@ -63,13 +43,11 @@
       <div class="head">
         <div>
           <h5 class="b">{{ room.name }}</h5>
-          <p>{{ room.desc }}</p>
-          <p class="a">Price: {{ room.price }}</p>
-    
+          <p>{{ room.desc | safe }}</p>
           {% if room.available_rooms > 0 %}
-          <a href="/login" class="button2">Book Now&nbsp;&nbsp;<i class="fa-solid fa-ticket"></i></a>
+          <a href="/login" class="button">Book Now&nbsp;&nbsp;<i class="fa-solid fa-ticket"></i></a>
           {% else %}
-          <button class="button2 full-btn" disabled>Fully Booked</button>
+          <button class="button full-btn" disabled>Fully Booked</button>
           {% endif %}
         </div>
       </div>
@@ -79,41 +57,26 @@
   </ul>
   <br><br><br><br><br><br><br><br><br>
   <div class="div">
-    <div class="kilimanjaro_part">
-      <h5>Other facilities</h5>
-      <ul class=" kilimanjaro_widget">
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Spacious Hygienic Room</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Disable Access</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;24-hour high speed internet</a> </li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Restaurant</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Pets Allowed</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Room service</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Safety & Security</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;43” HD smart TV</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Laundry services on a chargeable basis</a>
-        </li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Air Dryer</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Air Condition</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Iron and Ironing Board On Request</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;24 Hour Coffee Shop</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Baby Cot On Request</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Writing Table</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;24 Hour Coffee Shop</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Bathtub/Shower Cubical</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Sound-proof windows</a></li>
-        <li><a href="#"><i class="fa-solid fa-square-check"></i>&nbsp;&nbsp;Tea-Coffee Maker</a></li>
+    <div class="widget-group">
+      <h5 style="font-size: 24px;">Room Amenities</h5>
+    
+      <ul class="widget">
+        <li><i class="fa-solid fa-square-check"></i> Spacious & Hygienic Rooms</li>
+        <li><i class="fa-solid fa-square-check"></i> High-Speed Wi-Fi</li>
+        <li><i class="fa-solid fa-square-check"></i> Mini Fridge</li>
+        <li><i class="fa-solid fa-square-check"></i> Room Service</li>
+        <li><i class="fa-solid fa-square-check"></i> Air Conditioning</li>
+        <li><i class="fa-solid fa-square-check"></i> 43″ HD Smart TV</li>
+        <li><i class="fa-solid fa-square-check"></i> Laundry Service</li>
+        <li><i class="fa-solid fa-square-check"></i> Safety & Security</li>
+        <li><i class="fa-solid fa-square-check"></i> Hair Dryer</li>
+        <li><i class="fa-solid fa-square-check"></i> Pet-Friendly</li>
       </ul>
     </div><br><br>
 
-    <h5 style="font-size: 24px;">Additional Hotel Information</h5>
-    <div class="room1">
-      <p class="a">Checking In:</p>
-      <p>Extra-person charges may apply and vary depending on hotel policy.
-        Guests must show current government-issued proof of identity at the time of check-in.
-        Photo identification and credit card or cash deposit are required at check-in for incidental charges.
-        Special requests are subject to availability upon check-in and may incur additional charges. Special requests
-        cannot be guaranteed.
-      </p>
+    <h5 style="font-size: 24px;">Additional Hotel Information</h5><br>
+     <div class="additional-info">
+      <p style="text-align: center;" >Guests must present a valid government-issued photo ID at check-in. Special requests are subject to availability and cannot be guaranteed.</p>
     </div>
 
     <footer class="footer-distributed">

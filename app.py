@@ -48,7 +48,7 @@ def get_rooms_details() -> List[Dict[str, Any]]:
     """Fetches and prepares room details."""
     rows = db.executeQuery(
         """
-        SELECT name, desc, price, image, total_rooms, available_rooms
+        SELECT name, desc, image, total_rooms, available_rooms
         FROM rdetails
     """
     )
@@ -62,7 +62,7 @@ def get_facility_details() -> List[Dict[str, Any]]:
     """Fetches and prepares facility details."""
     rows = db.executeQuery(
         """
-        SELECT name, desc, price, image, total_slots, available_slots
+        SELECT name, desc, image, total_slots, available_slots
         FROM factdetails
     """
     )

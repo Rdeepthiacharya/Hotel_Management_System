@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hotel management </title>
   <link rel="icon" type="image/png" sizes="32x32" href="/static/image/favicon.ico">
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/style.css?v=4">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
   <style>
     body {
@@ -18,19 +18,9 @@
       position: absolute;
       bottom: 70px;
       left: 25px;
-      background: linear-gradient(135deg, rgba(216, 112, 147, 1), rgba(234, 176, 198, 1));
-      color: #fff;
-      line-height: 2.2;
-      padding: 0 20px;
-      border-radius: 50px;
-      text-decoration: none;
-      box-shadow: 0 1px 6px 0 #0004;
-      transition: all 0.3s;
     }
 
     .button2:hover {
-      box-shadow: 0 3px 8px 0 #0005;
-      background: gray;
       left: 15px;
     }
 
@@ -69,10 +59,9 @@
     </figure>
   </div>
 
-  <a href="/login" class="button2">Book Now&nbsp;&nbsp;<i class="fa-solid fa-ticket"></i> </a>
+  <a href="/rooms" class="button2">View Rooms&nbsp;&nbsp;<i class="fa-solid fa-ticket"></i> </a>
   <div class="room1">
-    <h1 class="font"> Welcome to Hotel Elite</h1>
-    <h6 class="tagline1">Where elegance meets comfort</h6><br>
+    <h1 class="font"> Welcome to Hotel Elite</h1><br>
     <p>Enter a world of unmatchable hospitality provided with an imperial touch. Quintessentially Indian, ELITE has
       been a preferred destination for esteemed personalities across the world.ELITE provides guests with memorable
       experiences in its luxury hotels, spa. Upholders of indigenous arts and crafts, local culture, and
@@ -96,7 +85,7 @@
           <input type="email" name="email" id="email" class="form-control-exp input_required " placeholder="Your email"
             required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$">
           <textarea name="purpose" id="purpose" class="form-control-exp input_required "
-            placeholder="How can we help you ?" required></textarea>
+            placeholder="How can we help you ?" required></textarea><br>
           <button id="button" onclick="sendmail()" type="submit" class="submit">Send&nbsp;&nbsp;<i
               class="fa-solid fa-paper-plane"></i></button>
       </div>

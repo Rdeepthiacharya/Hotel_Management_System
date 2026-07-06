@@ -18,4 +18,22 @@ document.addEventListener("DOMContentLoaded", () => {
         nextDay.setDate(nextDay.getDate() + 1);
         departure.value = nextDay.toISOString().split("T")[0];
     });
+
+    // dynamically update advance booking amount
+    const roomsInput = document.getElementById("rooms");
+    const advanceNote = document.getElementById("advance-amount-note");
+    if (roomsInput && advanceNote) {
+        const updateAdvance = () => {
+            const rooms = parseInt(roomsInput.value) || 1;
+            const totalAdvance = rooms * 1000;
+            if (rooms <= 1) {
+                advanceNote.textContent = `Advance booking amount: ₹1,000 per room`;
+            } else {
+                advanceNote.textContent = `Advance booking amount: ₹${totalAdvance.toLocaleString('en-IN')} for ${rooms} rooms`;
+            }
+        };
+        roomsInput.addEventListener("input", updateAdvance);
+        roomsInput.addEventListener("change", updateAdvance);
+        updateAdvance();
+    }
 });

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Facilities</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/static/image/favicon.ico">
-  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/style.css?v=4" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
   <style>
     body {
@@ -34,9 +34,9 @@
         </div>
         <div class="head">
           <span class="flexone"></span>
-          <div>
-            <h5 class="b">{{ facility.name }}</h5>
-            <p>{{ facility.desc }}</p>
+          <div><br>
+            <h5 class="b">{{ facility.name }}</h5><br>
+            <p>{{ facility.desc | safe }}</p>
             {% if facility.available_slots > 0 %}
             <a href="/login" class="button">Book Now&nbsp;&nbsp;<i class="fa-solid fa-ticket"></i></a>
             {% else %}
@@ -46,8 +46,8 @@
         </div>
       </li>
 
-      <a href="/static/image/hotel_elite_food_menu.pdf" class="button1">Download&nbsp;&nbsp; <i
-          class="fa-solid fa-download"></i></a>
+      <a href="/static/image/hotel_elite_food_menu.pdf" class="button1">View Menu&nbsp;&nbsp; <i
+          class="fa-solid fa-eye"></i></a>
       {% endfor %}
     </ul>
   </div>
