@@ -23,7 +23,7 @@
   
   ## 📝 Project Introduction
   
-  This project is a full-featured Hotel Management System designed to streamline room reservations and facility bookings. It provides a user-friendly portal for guests to browse accommodations, check current availability, and reserve stays, alongside a robust administrator panel for front-desk operators to monitor availability, manage bookings, and override reservations.
+  This project is a full-featured Hotel Management System designed to streamline room reservations and facility bookings. It provides a user-friendly portal for guests to browse accommodations, check current availability, and reserve stays, alongside a robust administrator panel for front-desk operators to monitor availability, manage bookings, and cancel reservations.
   <br><br>
   
   
@@ -41,7 +41,7 @@
   
   Watch the complete application walkthrough, including room browsing, facility reservations, booking management, and the administration panel.
   
-  🎥 [Watch the Full Video Walkthrough](https://drive.google.com/file/d/15IwxHCTyyzq6FyBfqLfPfoHU5DwWPeky/view?usp=sharing)
+  🎥 [Watch the Hotel Management System Demo](https://drive.google.com/file/d/15IwxHCTyyzq6FyBfqLfPfoHU5DwWPeky/view?usp=sharing)
   <br><br>
   
   
@@ -49,7 +49,7 @@
   
   -  **FastAPI-powered backend**: Uses FastAPI routing and Jinja2 template rendering to deliver dynamic server-rendered pages.
   -  **Transaction-safe booking**: Employs ACID-compliant transactions with automatic rollback and concurrent write synchronization using `threading.Lock()`.
-  -  **Admin management dashboard**: Displays reservation records and room and facility availability statistics, while allowing administrators to cancel bookings and automatically restore availability.
+  -  **Admin dashboard**: Displays reservation records and room and facility availability statistics, while allowing administrators to cancel bookings and automatically restore availability.
   
   
   ## ✨ Features
@@ -79,63 +79,63 @@
 - **Frontend**: HTML5, Vanilla CSS3, JavaScript, FontAwesome Icons
   
   
-  ## 📐 Architecture
+## 📐 Architecture
   
-  The application follows an **MVC-inspired architecture**, separating database operations, request handling, and user interface rendering.
+The application follows an **MVC-inspired architecture**, separating database operations, request handling, and user interface rendering.
   
   ```mermaid
   flowchart TD
-      A[User / Admin] --> B[Web Browser]
-      B --> C[FastAPI Application]
+  A[User / Admin] --> B[Web Browser]
+  B --> C[FastAPI Application]
   
-      C --> D[Authentication]
-      C --> E[Booking Module]
-      C --> F[Admin Dashboard]
+  C --> D[Authentication]
+  C --> E[Booking Module]
+  C --> F[Admin Dashboard]
   
-      D --> G[Database Controller]
-      E --> G
-      F --> G
+  D --> G[Database Controller]
+  E --> G
+  F --> G
   
-      G --> H[(SQLite Database)]
+  G --> H[(SQLite Database)]
   
-      C --> I[Jinja2 Templates]
-      I --> J[HTML Response]
-      J --> B
+  C --> I[Jinja2 Templates]
+  I --> J[HTML Response]
+  J --> B
   ```
   
-  ### MVC Components
+### MVC Components
   
-  | Layer | Description |
-  |-------|-------------|
-  | **Model** | [`dbcontroller.py`](dbcontroller.py) manages database initialization, schema creation, queries, availability updates, seed data, concurrency locks, and transaction handling. |
-  | **View** | Jinja2 templates in [`templates/`](templates/) render dynamic HTML pages using data from the controller, with CSS and JavaScript for styling and client-side interactions. |
-  | **Controller** | [`app.py`](app.py) handles routing, session validation, input and date validation, availability checks, reservation logic, administrator operations, and communication between the views and database layer. |
-  <br>
-  
-  
-  
-  ## 📂 Project Structure
-  
-  ```text
-  Hotel_Management_System/
-  ├── app.py                  # FastAPI routes and application logic
-  ├── dbcontroller.py         # Database operations and initialization
-  ├── requirements.txt        # Python dependencies
-  ├── app.db.sql              # SQL script for database setup and seed data
-  │
-  ├── static/
-  │   ├── css/                # Stylesheets
-  │   ├── js/                 # JavaScript files
-  │   └── image/              # Images and media
-  │
-  └── templates/
-      ├── admin/              # Admin pages
-      └── *.html              # Guest-facing pages
-  ```
-  <br>
+| Layer | Description |
+|-------|-------------|
+| **Model** | [`dbcontroller.py`](dbcontroller.py) manages database queries, availability updates, seed data, concurrency locks, and transaction handling. |
+| **View** | Jinja2 templates in [`templates/`](templates/) render dynamic HTML pages using data from the controller, with CSS and JavaScript for styling and client-side interactions. |
+| **Controller** | [`app.py`](app.py) handles routing, session validation, input and date validation, availability checks, reservation logic, administrator operations, and communication between the views and database layer. |
+<br>
   
   
-  ## 🚀 Installation
+  
+## 📂 Project Structure
+  
+```text
+Hotel_Management_System/
+├── app.py                  # FastAPI routes and application logic
+├── dbcontroller.py         # Database operations and initialization
+├── requirements.txt        # Python dependencies
+├── app.db.sql              # SQL script for database setup and seed data
+│
+├── static/
+│   ├── css/                # Stylesheets
+│   ├── js/                 # JavaScript files
+│   └── image/              # Images and media
+│
+└── templates/
+    ├── admin/              # Admin pages
+    └── *.html              # Guest-facing pages
+```
+<br>
+  
+  
+## 🚀 Installation
 
 Ensure you have **Python 3.8+** and **DB Browser for SQLite** installed, then follow these steps:
 
