@@ -1,4 +1,4 @@
-  # 🏨 Hotel Management System
+# 🏨 Hotel Management System
   
   <table>
   <tr>
@@ -208,8 +208,14 @@ This creates the required tables and inserts the initial data for rooms, facilit
   This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
   <br><br>
   
+
+  ## 👥 Contributors
+
+- Deepthi G Acharya(https://github.com/rdeepthiacharya)
+- Harini B K(https://github.com/Harii02)
+<br><br>
+  
   
   <p align="center">
   <strong>🏨 Hotel Elite</strong> · Built with FastAPI and SQLite
 </p>
-
